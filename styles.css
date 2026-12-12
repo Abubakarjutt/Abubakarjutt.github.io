@@ -900,6 +900,102 @@ a:hover {
   font-size: var(--text-md);
 }
 
+/* ── About: a day at the desk ────────────────────────────── */
+
+.desk {
+  position: relative;
+  max-width: var(--measure);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  /* One sky cycle (sun, then moon) and one work cycle (type, then read). */
+  --day: 32s;
+  --work: 24s;
+}
+
+.desk-stage {
+  border: 1px solid var(--ink);
+  background: var(--stage);
+  box-shadow: var(--shadow-hard-lg);
+}
+
+.desk-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.desk-ink {
+  stroke: var(--ink);
+}
+
+.desk-solid {
+  fill: var(--ink);
+}
+
+/* Default frame: late morning, typing. */
+.desk-sky { fill: #bcd3cf; }
+.desk-stars, .desk-shade, .desk-dusk, .desk-glow, .desk-reading { opacity: 0; }
+.desk-orbit { transform: rotate(55deg); transform-origin: 215px 215px; }
+.desk-head { transform-origin: 170px 184px; }
+.desk-code { transform-box: fill-box; transform-origin: left; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .desk-orbit { animation: desk-orbit var(--day) linear infinite; }
+  .js .desk-sky { animation: desk-sky var(--day) linear infinite; }
+  .js .desk-stars { animation: desk-night var(--day) linear infinite; }
+  .js .desk-shade { animation: desk-shade var(--day) linear infinite; }
+  .js .desk-dusk { animation: desk-dusk var(--day) linear infinite; }
+  .js .desk-glow { animation: desk-glow var(--day) linear infinite; }
+
+  .js .desk-typing { animation: desk-typing var(--work) linear infinite; }
+  .js .desk-reading { animation: desk-reading var(--work) linear infinite; }
+  .js .desk-head { animation: desk-head var(--work) ease-in-out infinite; }
+  .js .desk-hands { animation: desk-hands 0.34s steps(2, jump-none) infinite; }
+  .js .desk-page {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: desk-page var(--work) ease-in-out infinite;
+  }
+  .js .desk-steam { animation: desk-steam 2.4s ease-in-out infinite; }
+  .js .desk-code-1 { animation: desk-code-1 var(--work) steps(12) infinite; }
+  .js .desk-code-2 { animation: desk-code-2 var(--work) steps(12) infinite; }
+  .js .desk-code-3 { animation: desk-code-3 var(--work) steps(12) infinite; }
+  .js .desk-code-4 { animation: desk-code-4 var(--work) steps(12) infinite; }
+  .js .desk-code-5 { animation: desk-code-5 var(--work) steps(12) infinite; }
+  .js .desk-code-6 { animation: desk-code-6 var(--work) steps(12) infinite; }
+  .js .desk-code-7 { animation: desk-code-7 var(--work) steps(12) infinite; }
+
+  /* Holds still off screen and when paused. */
+  .js .desk:not(.is-playing) *,
+  .js .desk.is-paused * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes desk-orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes desk-sky {
+  0%, 100% { fill: #e9b48c; }
+  10%, 40% { fill: #bcd3cf; }
+  49% { fill: #d98a62; }
+  57%, 93% { fill: #1f2940; }
+}
+@keyframes desk-night { 0%, 50% { opacity: 0; } 60%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes desk-shade { 0%, 46% { opacity: 0; } 58%, 92% { opacity: 0.5; } 100% { opacity: 0.15; } }
+@keyframes desk-dusk { 0%, 46% { opacity: 0; } 60%, 92% { opacity: 0.22; } 100% { opacity: 0.04; } }
+@keyframes desk-glow { 0%, 46% { opacity: 0; } 60%, 92% { opacity: 0.2; } 100% { opacity: 0; } }
+@keyframes desk-typing { 0%, 68% { opacity: 1; } 69%, 96% { opacity: 0; } 97%, 100% { opacity: 1; } }
+@keyframes desk-reading { 0%, 68% { opacity: 0; } 69%, 96% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes desk-head { 0%, 68% { transform: none; } 71%, 95% { transform: rotate(9deg); } 98%, 100% { transform: none; } }
+@keyframes desk-hands { from { transform: translateY(-2px); } to { transform: translateY(2px); } }
+@keyframes desk-page { 0%, 81% { transform: none; } 84% { transform: scaleX(0.1); } 87%, 100% { transform: none; } }
+@keyframes desk-steam { 0%, 100% { opacity: 0.2; transform: translateY(3px); } 50% { opacity: 0.8; transform: translateY(-2px); } }
+@keyframes desk-code-1 { 0%, 2% { transform: scaleX(0); } 10%, 96% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+@keyframes desk-code-2 { 0%, 11% { transform: scaleX(0); } 19%, 96% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+@keyframes desk-code-3 { 0%, 20% { transform: scaleX(0); } 28%, 96% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+@keyframes desk-code-4 { 0%, 30% { transform: scaleX(0); } 38%, 96% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+@keyframes desk-code-5 { 0%, 39% { transform: scaleX(0); } 47%, 96% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+@keyframes desk-code-6 { 0%, 49% { transform: scaleX(0); } 57%, 96% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+@keyframes desk-code-7 { 0%, 58% { transform: scaleX(0); } 66%, 96% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+
 /* ── Experience: a route with a square stop for every role ── */
 
 .section-body.timeline,

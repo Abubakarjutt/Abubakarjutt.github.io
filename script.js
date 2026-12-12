@@ -562,6 +562,23 @@ function runFilm(root, episodes) {
   })();
 }
 
+// ── Desk scene: CSS drives it; this only plays it on screen and pauses it ──
+const desk = document.querySelector("[data-desk]");
+if (desk) {
+  const toggle = desk.querySelector(".desk-toggle");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    toggle.hidden = true;
+  }
+  toggle.addEventListener("click", () => {
+    const paused = desk.classList.toggle("is-paused");
+    toggle.textContent = paused ? "Play" : "Pause";
+    toggle.setAttribute("aria-label", `${paused ? "Play" : "Pause"} the desk animation`);
+  });
+  new IntersectionObserver((entries) => {
+    desk.classList.toggle("is-playing", entries[entries.length - 1].isIntersecting);
+  }).observe(desk);
+}
+
 // ── Copy chips: copy the email address in one click ──
 // Hidden in the HTML so they only appear when the script can run them.
 const copyStatus = document.querySelector("[data-copy-status]");
