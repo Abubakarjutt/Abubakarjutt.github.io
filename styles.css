@@ -528,6 +528,24 @@ a:hover {
   text-wrap: balance;
 }
 
+/* Focal moment: the headline prints in line by line, then a rust block caret
+   blinks three times and clears. Finished state is the default, so nothing
+   depends on the animation running. */
+.hero-title {
+  animation: print-in 640ms steps(4, end) 120ms backwards;
+}
+
+.hero-title::after {
+  content: "";
+  display: inline-block;
+  width: 0.38em;
+  height: 0.6em;
+  margin-left: 0.14em;
+  vertical-align: -0.02em;
+  background: var(--signal);
+  animation: hero-caret 2.4s steps(1) 760ms both;
+}
+
 .hero-lede {
   max-width: 40rem;
   margin-top: 28px;
@@ -585,6 +603,16 @@ a:hover {
   border-bottom: 1px solid var(--rule-soft);
   color: var(--accent);
 }
+
+/* The card's rows print in after the headline, in list order. */
+.start-list li {
+  animation: print-in 320ms steps(3, end) backwards;
+}
+
+.start-list li:nth-child(1) { animation-delay: 560ms; }
+.start-list li:nth-child(2) { animation-delay: 650ms; }
+.start-list li:nth-child(3) { animation-delay: 740ms; }
+.start-list li:nth-child(4) { animation-delay: 830ms; }
 
 .start-row {
   display: grid;
@@ -1723,6 +1751,20 @@ html:not(.js) .film-caret {
   animation-play-state: paused;
 }
 
+@keyframes print-in {
+  from { clip-path: inset(-8px -8px 100% -8px); }
+  to { clip-path: inset(-8px); }
+}
+
+@keyframes hero-caret {
+  0%, 33.3%, 66.6% { opacity: 1; }
+  16.6%, 50%, 83.3%, 100% { opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
 @keyframes caret-blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
@@ -1787,6 +1829,7 @@ html:not(.js) .film-caret {
 
   .nav.is-open {
     display: flex;
+    animation: print-in 200ms steps(5, end) backwards;
   }
 
   .nav a {
@@ -1921,6 +1964,21 @@ html:not(.js) .film-caret {
   .button,
   .start-go {
     transition: none;
+  }
+
+  /* Entrance becomes a plain fade: same order, no movement. */
+  .hero-title,
+  .start-list li,
+  .nav.is-open {
+    animation: fade-in 240ms ease-out backwards;
+  }
+
+  .start-list li {
+    animation-delay: 0ms;
+  }
+
+  .hero-title::after {
+    display: none;
   }
 
   .project:hover,
