@@ -492,7 +492,7 @@ a:hover {
 .masthead {
   max-width: calc(var(--container) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter) clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) clamp(2.5rem, 5vw, 3.5rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(340px, 400px);
   grid-template-areas:
@@ -500,7 +500,7 @@ a:hover {
     "main start";
   column-gap: clamp(32px, 4vw, 56px);
   row-gap: 32px;
-  align-items: center;
+  align-items: start;
 }
 
 .masthead-meta {
@@ -531,7 +531,7 @@ a:hover {
 .hero-title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3rem, 1.6rem + 5.4vw, 6rem);
+  font-size: clamp(2.75rem, 1.5rem + 4.8vw, 5.4rem);
   line-height: 0.86;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -597,14 +597,16 @@ a:hover {
   margin-top: 28px;
 }
 
-.masthead-main .cmd-block {
-  max-width: 40rem;
-  margin-top: 24px;
+/* The index card and the email strip share the right column, top-aligned with the headline. */
+.masthead-side {
+  grid-area: start;
+  display: grid;
+  gap: 20px;
+  padding-top: 0.5rem;
 }
 
 /* "Start where you are": an index card with a hard shadow. */
 .start {
-  grid-area: start;
   border: 1px solid var(--ink);
   background: var(--bg);
   box-shadow: var(--shadow-hard-lg);
@@ -933,7 +935,7 @@ a:hover {
 .timeline-outcome {
   margin-top: 1rem;
   padding: 8px 12px;
-  border-left: 2px solid var(--signal);
+  border: 1px solid var(--signal-tint-strong);
   background: var(--signal-tint);
   font-size: var(--text-md);
   font-weight: 600;
@@ -1162,9 +1164,30 @@ html:not(.js) .timeline-entry::before,
   padding: var(--section-space) var(--gutter);
 }
 
+/* Headline left, the ways to reach me right, sharing a baseline. */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-areas:
+    "head head"
+    "title actions";
+  column-gap: clamp(32px, 5vw, 72px);
+  align-items: end;
+}
+
 .contact .section-head {
+  grid-area: head;
   display: block;
   margin-bottom: 28px;
+}
+
+.contact-title {
+  grid-area: title;
+}
+
+.contact-actions {
+  grid-area: actions;
+  min-width: 0;
 }
 
 .contact-title {
@@ -1180,8 +1203,7 @@ html:not(.js) .timeline-entry::before,
 }
 
 .contact-cmd {
-  max-width: 40rem;
-  margin-top: clamp(2rem, 4vw, 2.75rem);
+  margin-top: 0;
   font-size: clamp(0.9rem, 0.8rem + 0.5vw, 1.15rem);
 }
 
@@ -1834,6 +1856,19 @@ html:not(.js) .film-caret {
 @media (max-width: 900px) {
   :root {
     --rail: 0px;
+  }
+
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "title"
+      "actions";
+    align-items: start;
+  }
+
+  .contact-actions {
+    margin-top: 28px;
   }
 
   .nav-toggle {
