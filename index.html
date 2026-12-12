@@ -22,7 +22,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2355705a'/%3E%3Ctext x='32' y='43' font-family='ui-monospace,Menlo,monospace' font-weight='700' font-size='28' fill='%23fafaf5' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E" />
     <link rel="preload" href="assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261212m" />
+    <link rel="stylesheet" href="styles.css?v=20261212s" />
     <script>document.documentElement.classList.add("js");</script>
     <script type="application/ld+json">
       {
@@ -133,12 +133,17 @@
           <h2 class="section-title" id="practice-title">In practice</h2>
         </div>
         <div class="section-body">
-          <p class="film-intro">A plain-English question goes in, and an answer from the data warehouse comes out. This replays the shape of the assistant that cut BI requests by 68%.</p>
+          <p class="film-intro">A plain-English question goes in, and an answer comes back from the data warehouse, or from HR records and policy documents. This replays the shape of the assistant that cut BI requests by 68% and HR queries by 89%.</p>
 
           <!-- The stage ships with a finished frame so it reads without JavaScript; script.js replays it. -->
           <figure class="film" data-film data-scroll="enter" aria-describedby="film-desc">
-            <p class="fig-label" aria-hidden="true">FIG_01 · Text-to-SQL assistant</p>
-            <p class="visually-hidden" id="film-desc">Animated example: someone asks which regions missed their sales target. The assistant interprets the question, writes a SQL query, runs it against the warehouse, charts the result and explains it in one sentence.</p>
+            <p class="fig-label" aria-hidden="true">FIG_01 · Data and HR assistant</p>
+            <p class="visually-hidden" id="film-desc">Animated examples. Sales data: someone asks which regions missed their target, and the assistant writes a SQL query, runs it, charts the result and explains it. HR: someone asks how much annual leave they have left and whether it carries over, and the assistant queries their HR record, searches the leave policy and answers from both.</p>
+            <div class="film-tabs" role="group" aria-label="Choose an example">
+              <button class="film-tab" type="button" data-mode="data" aria-pressed="true">Sales data</button>
+              <button class="film-tab" type="button" data-mode="hr" aria-pressed="false">HR question</button>
+            </div>
+            <div class="film-screen">
             <div class="film-stage" aria-hidden="true">
               <div class="film-ask">
                 <p class="film-label">Question</p>
@@ -157,51 +162,32 @@
 
               <div class="film-panels">
                 <div class="film-panel">
-                  <p class="film-label">SQL</p>
+                  <p class="film-label" data-code-label>SQL</p>
                   <pre class="film-sql"><span class="film-sql-line"><span class="film-kw">SELECT</span> region,</span><span class="film-sql-line">  <span class="film-kw">ROUND</span>(100.0 * <span class="film-kw">SUM</span>(revenue)</span><span class="film-sql-line">    / <span class="film-kw">SUM</span>(target)) <span class="film-kw">AS</span> pct</span><span class="film-sql-line"><span class="film-kw">FROM</span> sales.quarterly</span><span class="film-sql-line"><span class="film-kw">WHERE</span> quarter = '2026-Q3'</span><span class="film-sql-line"><span class="film-kw">GROUP BY</span> region</span><span class="film-sql-line"><span class="film-kw">ORDER BY</span> pct;</span></pre>
                 </div>
                 <div class="film-panel">
-                  <p class="film-label">Result</p>
+                  <p class="film-label" data-result-label>Result</p>
                   <div class="film-bars">
                     <div class="film-bar is-miss"><span>North</span><span class="film-bar-track"><span class="film-bar-fill" style="width:73.3%"></span><span class="film-bar-target" style="left:83.3%"></span></span><span class="film-bar-value">88%</span></div>
                     <div class="film-bar is-miss"><span>Central</span><span class="film-bar-track"><span class="film-bar-fill" style="width:78.3%"></span><span class="film-bar-target" style="left:83.3%"></span></span><span class="film-bar-value">94%</span></div>
                     <div class="film-bar"><span>South</span><span class="film-bar-track"><span class="film-bar-fill" style="width:85.8%"></span><span class="film-bar-target" style="left:83.3%"></span></span><span class="film-bar-value">103%</span></div>
                     <div class="film-bar"><span>East</span><span class="film-bar-track"><span class="film-bar-fill" style="width:90.8%"></span><span class="film-bar-target" style="left:83.3%"></span></span><span class="film-bar-value">109%</span></div>
                   </div>
+                  <div class="film-policy" hidden>
+                    <p class="film-source"></p>
+                    <p class="film-excerpt"></p>
+                  </div>
                   <p class="film-answer">Two regions missed target: North reached 88% and Central 94%.</p>
                 </div>
               </div>
             </div>
             <button class="film-toggle" type="button" aria-label="Pause the example animation">Pause</button>
+            </div>
             <figcaption class="film-caption">Sample questions and data, for illustration.</figcaption>
           </figure>
 
-          <p class="film-intro terminal-intro">After launch comes the part that keeps it working: every release is evaluated, rolled out gradually and watched for drift.</p>
+          <p class="film-intro film-after">After launch comes the part that keeps it working: every release is evaluated, rolled out gradually and watched for drift.</p>
 
-          <!-- Ships with the finished transcript; script.js replays it as a live session. -->
-          <figure class="terminal" data-terminal data-scroll="enter" aria-describedby="terminal-desc">
-            <p class="fig-label" aria-hidden="true">FIG_02 · Release session</p>
-            <p class="visually-hidden" id="terminal-desc">Animated terminal session: a regression suite of 412 cases passes on staging, the new version is rolled out to 10% of traffic and then promoted, and drift monitoring reports stable inputs with the next retrain scheduled.</p>
-            <div class="terminal-window" aria-hidden="true">
-              <div class="terminal-bar">text-to-sql-assistant</div>
-              <div class="terminal-screen">
-                <p class="terminal-line t-cmd"><span class="t-prompt">$</span> ml eval --suite sql-regression</p>
-                <p class="terminal-line">  412 cases on staging  <span class="t-bar">██████████</span> 100%</p>
-                <p class="terminal-line">  <span class="t-ok">✓</span> execution accuracy   94.2%  <span class="t-dim">(was 93.8)</span></p>
-                <p class="terminal-line">  <span class="t-ok">✓</span> answer faithfulness  97.1%</p>
-                <p class="terminal-line">  <span class="t-ok">✓</span> p95 latency          1.8 s</p>
-                <p class="terminal-line t-cmd"><span class="t-prompt">$</span> ml deploy --canary 10%</p>
-                <p class="terminal-line">  v2.4 on 10% of traffic <span class="t-dim">…</span> healthy</p>
-                <p class="terminal-line">  promoted to 100%</p>
-                <p class="terminal-line t-cmd"><span class="t-prompt">$</span> ml monitor --drift</p>
-                <p class="terminal-line">  input drift (PSI)   0.04  <span class="t-spark"><i style="--v:1"></i><i style="--v:2"></i><i style="--v:2"></i><i style="--v:3"></i><i style="--v:2"></i><i style="--v:2"></i><i style="--v:1"></i><i style="--v:2"></i></span>  <span class="t-ok">ok</span></p>
-                <p class="terminal-line">  schema changes      none</p>
-                <p class="terminal-line">  next retrain        <span class="t-dim">Sun 02:00 PKT</span></p>
-              </div>
-            </div>
-            <button class="film-toggle terminal-toggle" type="button" aria-label="Pause the terminal session">Pause</button>
-            <figcaption class="film-caption">Sample session, for illustration.</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -539,6 +525,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=20261212b"></script>
+    <script src="script.js?v=20261212e"></script>
   </body>
 </html>

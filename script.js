@@ -162,8 +162,15 @@ if (projectVisuals.length) {
 // ── "In practice" film ─────────────────────────────────────
 // A looping replay of a question moving through the assistant.
 // Sample questions and data only; the page labels it as illustrative.
+// What changes between the two kinds of question.
+const filmModes = {
+  data: { steps: ["Understand", "Write SQL", "Run query", "Explain"], code: "SQL", result: "Result" },
+  hr: { steps: ["Understand", "Query records", "Search policy", "Explain"], code: "HR records", result: "Policy" },
+};
+
 const filmEpisodes = [
   {
+    mode: "data",
     question: "Which regions missed their sales target last quarter?",
     sql: [
       "SELECT region,",
@@ -181,6 +188,21 @@ const filmEpisodes = [
     answer: "Two regions missed target: North reached 88% and Central 94%.",
   },
   {
+    mode: "hr",
+    question: "How much annual leave do I have left, and can it carry over?",
+    sql: [
+      "SELECT entitled, used,",
+      "  entitled - used AS remaining",
+      "FROM hr.leave_balance",
+      "WHERE employee_id = :me",
+      "  AND year = 2026;",
+    ],
+    source: "Leave policy, section 4.2",
+    excerpt: "Up to 5 unused days carry into the next year and must be taken by 31 March.",
+    answer: "You have 9 days left. Up to 5 carry over, to be used by 31 March.",
+  },
+  {
+    mode: "data",
     question: "Which business lines grew fastest year over year?",
     sql: [
       "SELECT business_line,",
@@ -197,7 +219,7 @@ const filmEpisodes = [
   },
 ];
 
-// ── Shared playback for the looping panels (demo and terminal) ──
+// ── Shared playback for the looping panels (the film) ──
 // Returns a tween() clock that only advances while the panel is on screen,
 // the tab is visible, and the viewer hasn't pressed Pause. While it can't
 // advance it sleeps on a promise instead of spinning animation frames;
@@ -279,121 +301,20 @@ function createPlayback(root, toggle, toggleLabel, onPause) {
     while (!isRunning()) await waitForWake();
   }
 
-  return { tween, ready };
+  // Cancels whatever is mid-flight so the panel's loop starts over.
+  const restart = () => {
+    generation++;
+    if (resolveWake) {
+      resolveWake();
+      resolveWake = null;
+    }
+  };
+
+  return { tween, ready, restart };
 }
 
 const film = document.querySelector("[data-film]");
 if (film) runFilm(film, filmEpisodes);
-
-// ── Terminal: a sample release session, typed and printed live ──
-// Steps: "cmd" types after a prompt; "out" prints a line; "progress" fills a
-// bar; "spark" draws a sparkline. Markup in `html`/`label`/`suffix` is the
-// page's own constant content, never user input.
-const terminalSession = [
-  { type: "cmd", text: "ml eval --suite sql-regression" },
-  { type: "progress", label: "  412 cases on staging  ", width: 10, duration: 1800 },
-  { type: "out", html: '  <span class="t-ok">✓</span> execution accuracy   94.2%  <span class="t-dim">(was 93.8)</span>' },
-  { type: "out", html: '  <span class="t-ok">✓</span> answer faithfulness  97.1%' },
-  { type: "out", html: '  <span class="t-ok">✓</span> p95 latency          1.8 s' },
-  { type: "cmd", text: "ml deploy --canary 10%" },
-  { type: "out", html: '  v2.4 on 10% of traffic <span class="t-dim">…</span> healthy', delay: 900 },
-  { type: "out", html: "  promoted to 100%", delay: 700 },
-  { type: "cmd", text: "ml monitor --drift" },
-  { type: "spark", label: "  input drift (PSI)   0.04  ", values: [1, 2, 2, 3, 2, 2, 1, 2], suffix: '  <span class="t-ok">ok</span>' },
-  { type: "out", html: "  schema changes      none" },
-  { type: "out", html: '  next retrain        <span class="t-dim">Sun 02:00 PKT</span>' },
-];
-
-const terminal = document.querySelector("[data-terminal]");
-if (terminal) runTerminal(terminal, terminalSession);
-
-function runTerminal(root, session) {
-  const screen = root.querySelector(".terminal-screen");
-  const toggle = root.querySelector(".terminal-toggle");
-
-  // Reduced motion: keep the finished transcript that ships in the HTML.
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    if (toggle) toggle.hidden = true;
-    return;
-  }
-
-  const finishedTranscript = screen.innerHTML;
-  const { tween, ready } = createPlayback(root, toggle, "the terminal session", () => {
-    screen.innerHTML = finishedTranscript;
-    root.classList.remove("is-fading");
-  });
-  const caret = document.createElement("span");
-  caret.className = "terminal-caret";
-
-  const addLine = (extraClass = "") => {
-    const line = document.createElement("p");
-    line.className = `terminal-line ${extraClass}`.trim();
-    screen.append(line);
-    return line;
-  };
-
-  // A fresh prompt line with the caret at the end; returns the typing target.
-  const newPrompt = () => {
-    const line = addLine("t-cmd");
-    line.innerHTML = '<span class="t-prompt">$</span> ';
-    const typed = document.createElement("span");
-    line.append(typed, caret);
-    return typed;
-  };
-
-  async function runStep(step) {
-    if (step.type === "cmd") {
-      const typed = newPrompt();
-      await tween(450);
-      await tween(step.text.length * 45, (t) => {
-        typed.textContent = step.text.slice(0, Math.round(t * step.text.length));
-      });
-      await tween(400);
-      caret.remove();
-    } else if (step.type === "progress") {
-      const line = addLine();
-      await tween(step.duration, (t) => {
-        const filled = Math.round(t * step.width);
-        const pct = String(Math.round(t * 100)).padStart(3, " ");
-        line.innerHTML = `${step.label}<span class="t-bar">${"█".repeat(filled)}</span><span class="t-dim">${"░".repeat(step.width - filled)}</span> ${pct}%`;
-      });
-      await tween(250);
-    } else if (step.type === "spark") {
-      const line = addLine();
-      const count = step.values.length;
-      await tween(1000, (t) => {
-        const shown = Math.round(t * count);
-        line.innerHTML = `${step.label}<span class="t-spark">${step.values.slice(0, shown).map((v) => `<i style="--v:${v}"></i>`).join("")}</span>${shown === count ? step.suffix : ""}`;
-      });
-      await tween(200);
-    } else {
-      await tween(step.delay || 140);
-      addLine().innerHTML = step.html;
-    }
-  }
-
-  async function play() {
-    await ready();
-    screen.textContent = "";
-    root.classList.remove("is-fading");
-    await tween(300);
-    for (const step of session) await runStep(step);
-    newPrompt(); // idle prompt, caret blinking
-    await tween(4500);
-    root.classList.add("is-fading");
-    await tween(600);
-  }
-
-  (async () => {
-    for (;;) {
-      try {
-        await play();
-      } catch (error) {
-        if (error !== RESTART) throw error;
-      }
-    }
-  })();
-}
 
 function runFilm(root, episodes) {
   const stage = root.querySelector(".film-stage");
@@ -404,6 +325,13 @@ function runFilm(root, episodes) {
   const bars = root.querySelector(".film-bars");
   const answer = root.querySelector(".film-answer");
   const toggle = root.querySelector(".film-toggle");
+  const codeLabel = root.querySelector("[data-code-label]");
+  const resultLabel = root.querySelector("[data-result-label]");
+  const policy = root.querySelector(".film-policy");
+  const source = root.querySelector(".film-source");
+  const excerpt = root.querySelector(".film-excerpt");
+  const tabs = Array.from(root.querySelectorAll(".film-tab"));
+  let current = 0;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
@@ -414,7 +342,7 @@ function runFilm(root, episodes) {
 
   const escapeHtml = (s) =>
     s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const SQL_KEYWORDS = /\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|LIMIT|AS|DESC|SUM|ROUND)\b/g;
+  const SQL_KEYWORDS = /\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|LIMIT|AS|DESC|SUM|ROUND|AND)\b/g;
   const highlight = (line) => escapeHtml(line).replace(SQL_KEYWORDS, '<span class="film-kw">$1</span>');
 
   function setStep(index) {
@@ -440,7 +368,7 @@ function runFilm(root, episodes) {
 
   function buildBars(episode) {
     bars.textContent = "";
-    return episode.bars.map(([label, value]) => {
+    return (episode.bars || []).map(([label, value]) => {
       const row = document.createElement("div");
       row.className = "film-bar";
       if (episode.target && value < episode.target) row.classList.add("is-miss");
@@ -475,7 +403,21 @@ function runFilm(root, episodes) {
     }
   }
 
+  // Labels, steps, right-hand panel and tabs follow the kind of question.
+  function setMode(episode) {
+    const mode = filmModes[episode.mode];
+    nodes.forEach((node, i) => (node.textContent = mode.steps[i]));
+    codeLabel.textContent = mode.code;
+    resultLabel.textContent = mode.result;
+    bars.hidden = episode.mode !== "data";
+    policy.hidden = episode.mode !== "hr";
+    for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.mode === episode.mode));
+  }
+
   function reset(episode) {
+    setMode(episode);
+    source.textContent = "";
+    excerpt.textContent = "";
     question.textContent = "";
     sql.textContent = "";
     answer.textContent = "";
@@ -496,8 +438,10 @@ function runFilm(root, episodes) {
     }
   }
 
-  async function play(episode) {
+  async function play() {
     await ready();
+    // Read after waiting: a tab may have changed the choice while paused.
+    const episode = episodes[current];
     const rows = reset(episode);
     stage.classList.remove("is-fading");
     await tween(400);
@@ -511,7 +455,12 @@ function runFilm(root, episodes) {
     await tween(500);
 
     await advanceTo(2);
-    await tween(1200, (t) => drawBars(rows, episode, easeOut(t)));
+    if (episode.mode === "hr") {
+      source.textContent = episode.source;
+      await typeText(excerpt, episode.excerpt, 18);
+    } else {
+      await tween(1200, (t) => drawBars(rows, episode, easeOut(t)));
+    }
     await tween(400);
 
     await advanceTo(3);
@@ -526,11 +475,13 @@ function runFilm(root, episodes) {
   // One finished frame: what visitors see before the film starts, while it is
   // off screen, and for good when motion is reduced.
   function showFinished() {
-    const episode = episodes[0];
+    const episode = episodes[current];
     const rows = reset(episode);
     question.textContent = episode.question;
     sql.innerHTML = episode.sql.map((line) => `<span class="film-sql-line">${highlight(line)}</span>`).join("");
     drawBars(rows, episode, 1);
+    source.textContent = episode.source || "";
+    excerpt.textContent = episode.excerpt || "";
     answer.textContent = episode.answer;
     setStep(nodes.length);
     setProgress(1);
@@ -538,22 +489,36 @@ function runFilm(root, episodes) {
 
   showFinished();
 
+  // A tab jumps to that kind of question. restart is absent under reduced motion,
+  // where the chosen example just shows its finished frame.
+  let restart = null;
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      current = episodes.findIndex((episode) => episode.mode === tab.dataset.mode);
+      stage.classList.remove("is-fading");
+      showFinished();
+      if (restart) restart();
+    });
+  }
+
   // Reduced motion: keep the finished frame and show no controls.
   if (reduceMotion) {
     toggle.hidden = true;
     return;
   }
 
-  const { tween, ready } = createPlayback(root, toggle, "the example animation", () => {
+  const playback = createPlayback(root, toggle, "the example animation", () => {
     showFinished();
     stage.classList.remove("is-fading");
   });
+  const { tween, ready } = playback;
+  restart = playback.restart;
 
   (async () => {
-    for (let i = 0; ; ) {
+    for (;;) {
       try {
-        await play(episodes[i]);
-        i = (i + 1) % episodes.length;
+        await play();
+        current = (current + 1) % episodes.length;
       } catch (error) {
         // Pause snapped to the finished frame; Play replays this episode.
         if (error !== RESTART) throw error;
