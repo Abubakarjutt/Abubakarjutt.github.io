@@ -154,6 +154,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+a,
+button {
+  -webkit-tap-highlight-color: var(--accent-tint-strong);
+  touch-action: manipulation;
+}
+
 ::selection {
   background: var(--accent);
   color: var(--on-accent);
@@ -372,10 +378,12 @@ a:hover {
   transition: transform var(--motion-press) var(--ease-out), background-color var(--motion-feedback) ease, color var(--motion-feedback) ease, border-color var(--motion-feedback) ease, box-shadow var(--motion-feedback) ease;
 }
 
-.button:hover {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+@media (hover: hover) {
+  .button:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
 }
 
 .button:active {
@@ -389,10 +397,12 @@ a:hover {
   box-shadow: var(--shadow-hard);
 }
 
-.button--primary:hover {
-  background: var(--signal-hover);
-  border-color: var(--signal-hover);
-  color: var(--on-signal);
+@media (hover: hover) {
+  .button--primary:hover {
+    background: var(--signal-hover);
+    border-color: var(--signal-hover);
+    color: var(--on-signal);
+  }
 }
 
 .button--quiet {
@@ -400,10 +410,12 @@ a:hover {
   color: var(--ink-soft);
 }
 
-.button--quiet:hover {
-  background: transparent;
-  border-color: var(--accent);
-  color: var(--accent);
+@media (hover: hover) {
+  .button--quiet:hover {
+    background: transparent;
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 }
 
 /* ── Command block: a mono strip with a copy chip ────────── */
@@ -1006,11 +1018,22 @@ html:not(.js) .timeline-entry::before,
   transition: transform var(--motion-feedback) var(--ease-out), box-shadow var(--motion-feedback) ease, border-color var(--motion-feedback) ease;
 }
 
-.project:hover,
 .project:focus-within {
   border-color: var(--ink);
   box-shadow: var(--shadow-hard-lg);
   transform: translate(-2px, -2px);
+}
+
+@media (hover: hover) {
+  .project:hover {
+    border-color: var(--ink);
+    box-shadow: var(--shadow-hard-lg);
+    transform: translate(-2px, -2px);
+  }
+}
+
+.project:active {
+  border-color: var(--ink);
 }
 
 .project-visual {
@@ -1778,6 +1801,11 @@ html:not(.js) .film-caret {
 /* ── Responsive ──────────────────────────────────────────── */
 
 @media (max-width: 1100px) {
+  /* The card sits below the fold when stacked, so its entrance would play unseen. */
+  .start-list li {
+    animation: none;
+  }
+
   .masthead {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
