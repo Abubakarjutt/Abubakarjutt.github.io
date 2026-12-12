@@ -1,13 +1,13 @@
 /* Engineering manual: cream paper with a dot grid, near-black ink, sage for
-   structure and rust for signal. Pixel display type for headings, a serif for reading,
+   structure and rust for signal. A heavy grotesque for headings, a serif for reading,
    mono for labels. Square corners, 1px rules, hard offset shadows. */
 /* Self-hosted Latin subsets (no third-party request, no render-blocking stylesheet). */
 @font-face {
-  font-family: "VT323";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 200 800;
   font-display: swap;
-  src: url("assets/fonts/vt323.woff2") format("woff2");
+  src: url("assets/fonts/bricolage-grotesque.woff2") format("woff2");
 }
 
 @font-face {
@@ -35,17 +35,17 @@
 }
 
 :root {
-  --bg: #fafaf5;
+  --bg: #f8f6ef;
   --surface: #f3f1e8;
   --surface-hover: #ece9dc;
   --code-bg: #efece0;
-  --ink: #1a1a1a;
+  --ink: #2a302b;
   --ink-soft: #4a4a4a;
   --ink-mute: #636360;
   --rule: var(--ink);
-  --rule-soft: rgba(26, 26, 26, 0.16);
-  --paper-rule: rgba(85, 112, 90, 0.2);
-  --header-bg: rgba(250, 250, 245, 0.94);
+  --rule-soft: rgba(42, 48, 43, 0.15);
+  --paper-rule: rgba(85, 112, 90, 0.14);
+  --header-bg: rgba(248, 246, 239, 0.94);
 
   /* Sage carries structure: headings, labels, rules, the route line. */
   --accent: #55705a;
@@ -55,19 +55,19 @@
   --on-accent: #fafaf5;
 
   /* Rust is the signal: actions, results and live highlights. */
-  --signal: #a84c25;
-  --signal-hover: #8c3f1d;
-  --signal-tint: rgba(168, 76, 37, 0.08);
-  --signal-tint-strong: rgba(168, 76, 37, 0.22);
+  --signal: #a2543a;
+  --signal-hover: #89442e;
+  --signal-tint: rgba(162, 84, 58, 0.08);
+  --signal-tint-strong: rgba(162, 84, 58, 0.22);
   --on-signal: #fafaf5;
 
   /* Deep sage is the second ink: solid plates, headlines and shadows.
      Marigold is the highlight that only prints on top of it. */
-  --pine: #2f4a38;
+  --pine: #405c49;
   --on-pine: #fafaf5;
-  --marigold: #f2b544;
+  --marigold: #edcb85;
   --headline: var(--pine);
-  --wash-sage: #e3ebdc;
+  --wash-sage: #e6ede0;
   --wash-rust: #f5e2d5;
   --wash-gold: #f9edcb;
 
@@ -85,7 +85,7 @@
   --stage-rule: var(--rule-soft);
   --stage-lamp: var(--signal);
 
-  --font-display: "VT323", ui-monospace, "JetBrains Mono", monospace;
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
   --font-body: "Source Serif 4", "Source Serif Pro", "Iowan Old Style", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
@@ -95,11 +95,11 @@
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.15rem;
-  --text-brand-sm: 1.35rem;
-  --text-brand: 1.6rem;
-  --text-name: 2rem;
-  --text-num: 2.2rem;
-  --text-drop: 4.6rem;
+  --text-brand-sm: 1.1rem;
+  --text-brand: 1.25rem;
+  --text-name: 1.65rem;
+  --text-num: 1.75rem;
+  --text-drop: 4rem;
 
   --container: 1200px;
   --gutter: clamp(16px, 4vw, 32px);
@@ -263,7 +263,7 @@ a:hover {
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
@@ -315,10 +315,10 @@ a:hover {
   align-items: center;
   gap: 10px;
   font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   font-size: var(--text-brand);
   line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--ink);
   border-bottom: 0;
   white-space: nowrap;
@@ -556,11 +556,10 @@ a:hover {
 
 .hero-title {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.75rem, 1.5rem + 4.8vw, 5.4rem);
-  line-height: 0.86;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: clamp(2.7rem, 1.5rem + 4.6vw, 5.25rem);
+  line-height: 0.98;
   color: var(--headline);
   max-width: 14ch;
   text-wrap: balance;
@@ -762,8 +761,10 @@ a:hover {
 
 .stat dd {
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 1.8rem + 3vw, 4.2rem);
-  line-height: 0.9;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: clamp(2.3rem, 1.5rem + 2.6vw, 3.5rem);
+  line-height: 1;
   color: var(--signal);
   font-variant-numeric: tabular-nums;
 }
@@ -818,21 +819,20 @@ a:hover {
 
 .section-num {
   font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   font-size: var(--text-name);
-  font-weight: 400;
   line-height: 0.9;
-  letter-spacing: 0.04em;
   color: var(--accent);
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem);
-  line-height: 0.9;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  line-height: 1;
+  color: var(--headline);
 }
 
 .section-body {
@@ -878,6 +878,8 @@ a:hover {
   float: left;
   padding: 0.04em 0.12em 0 0;
   font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   font-size: var(--text-drop);
   line-height: 0.8;
   color: var(--signal);
@@ -940,9 +942,10 @@ a:hover {
   justify-self: start;
   padding-top: 1px;
   font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   font-size: var(--text-brand);
   line-height: 1.2;
-  letter-spacing: 0.04em;
   color: var(--accent);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -954,11 +957,10 @@ a:hover {
 
 .timeline-role {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem);
-  line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.55rem);
+  line-height: 1.15;
   color: var(--ink);
 }
 
@@ -989,8 +991,9 @@ a:hover {
 
 .timeline-outcome b {
   font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   font-size: var(--text-brand);
-  font-weight: 400;
   line-height: 1;
   color: var(--signal);
   white-space: nowrap;
@@ -1132,11 +1135,10 @@ html:not(.js) .timeline-entry:first-child::before,
 .project-name {
   margin-top: 6px;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   font-size: var(--text-name);
   line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
 }
 
 .project-name a {
@@ -1204,6 +1206,8 @@ html:not(.js) .timeline-entry:first-child::before,
 
 .stack-num {
   font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   font-size: var(--text-num);
   line-height: 1;
   color: var(--accent);
@@ -1258,11 +1262,10 @@ html:not(.js) .timeline-entry:first-child::before,
 .contact-title {
   max-width: 20ch;
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem);
-  line-height: 0.9;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: clamp(2.2rem, 1.4rem + 3.2vw, 4rem);
+  line-height: 1;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -1333,17 +1336,17 @@ html:not(.js) .timeline-entry:first-child::before,
 @media screen and (prefers-color-scheme: light) {
   .contact,
   .site-footer {
-    --bg: #2f4a38;
-    --surface: #27402f;
+    --bg: #405c49;
+    --surface: #395342;
     --ink: #fafaf5;
-    --ink-soft: #d9e2d4;
-    --ink-mute: #b9c7b3;
+    --ink-soft: #e0e7db;
+    --ink-mute: #ced9c9;
     --rule-soft: rgba(250, 250, 245, 0.2);
     --accent: #c3d8bf;
     --accent-tint-strong: rgba(195, 216, 191, 0.25);
     --on-accent: #1c2b20;
-    --signal: #f2b544;
-    --signal-hover: #f7c766;
+    --signal: #edcb85;
+    --signal-hover: #f3d79c;
     --on-signal: #1c2b20;
   }
 }
@@ -1354,8 +1357,8 @@ html:not(.js) .timeline-entry:first-child::before,
     --bg: #24382b;
     --surface: #1f3126;
     --accent: #b4cbb5;
-    --signal: #f2b544;
-    --signal-hover: #f7c766;
+    --signal: #edcb85;
+    --signal-hover: #f3d79c;
   }
 }
 
@@ -1364,8 +1367,8 @@ html:not(.js) .timeline-entry:first-child::before,
   .site-footer {
     --bar-bg: var(--surface);
     --bar-ink: var(--ink);
-    --shadow-hard: 3px 3px 0 #14201a;
-    --shadow-hard-lg: 5px 5px 0 #14201a;
+    --shadow-hard: 3px 3px 0 #2a3d30;
+    --shadow-hard-lg: 5px 5px 0 #2a3d30;
     background: var(--bg);
     color: var(--ink);
   }
@@ -1884,22 +1887,12 @@ html:not(.js) .film-caret {
 
 /* ── Colour plates ───────────────────────────────────────── */
 
-/* Headlines print with the second ink slightly out of register. */
 @media screen {
-  .hero-title {
-    text-shadow: 0.045em 0.045em 0 var(--marigold);
-  }
-
-  .contact-title {
-    text-shadow: 0.045em 0.045em 0 var(--rust-shadow, #a84c25);
-  }
-
   /* Results: one solid sage block, the loudest thing after the headline. */
   .stats-grid {
     --rule-soft: rgba(250, 250, 245, 0.22);
     border-color: var(--pine);
     background: var(--pine);
-    box-shadow: 5px 5px 0 var(--marigold);
   }
 
   .stat dd {
