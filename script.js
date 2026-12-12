@@ -202,8 +202,14 @@ const filmEpisodes = [
 // the tab is visible, and the viewer hasn't pressed Pause. While it can't
 // advance it sleeps on a promise instead of spinning animation frames;
 // anything that might let it run again calls wake().
-function createPlayback(root, toggle, toggleLabel) {
+// Pressing Pause snaps the panel to its finished frame (onPause) and cancels
+// whatever was mid-flight: the running tween throws RESTART, the panel's loop
+// catches it, and Play starts that episode again from the top.
+const RESTART = Symbol("restart");
+
+function createPlayback(root, toggle, toggleLabel, onPause) {
   let userPaused = false;
+  let generation = 0;
   let onScreen = false;
   let resolveWake = null;
   const isRunning = () => !userPaused && onScreen && !document.hidden;
@@ -231,6 +237,15 @@ function createPlayback(root, toggle, toggleLabel) {
     toggle.addEventListener("click", () => {
       userPaused = !userPaused;
       root.classList.toggle("is-paused", userPaused);
+      if (userPaused) {
+        generation++;
+        // Release a sleeping tween so it can notice the cancel and unwind.
+        if (resolveWake) {
+          resolveWake();
+          resolveWake = null;
+        }
+        if (onPause) onPause();
+      }
       toggle.textContent = userPaused ? "Play" : "Pause";
       toggle.setAttribute("aria-label", `${userPaused ? "Play" : "Pause"} ${toggleLabel}`);
       wake();
@@ -238,15 +253,18 @@ function createPlayback(root, toggle, toggleLabel) {
   }
 
   async function tween(duration, onFrame) {
+    const started = generation;
     let elapsed = 0;
     let last = performance.now();
     while (elapsed < duration) {
       if (!isRunning()) {
         await waitForWake();
+        if (started !== generation) throw RESTART;
         last = performance.now();
         continue;
       }
       await nextFrame();
+      if (started !== generation) throw RESTART;
       const now = performance.now();
       elapsed += Math.min(now - last, 64);
       last = now;
@@ -254,7 +272,14 @@ function createPlayback(root, toggle, toggleLabel) {
     }
   }
 
-  return { tween };
+  // Resolves once the panel is on screen and playing. Callers wait here before
+  // clearing the finished frame, so nobody sees an empty panel while it is
+  // below the fold, in a background tab or paused before the first frame.
+  async function ready() {
+    while (!isRunning()) await waitForWake();
+  }
+
+  return { tween, ready };
 }
 
 const film = document.querySelector("[data-film]");
@@ -292,7 +317,11 @@ function runTerminal(root, session) {
     return;
   }
 
-  const { tween } = createPlayback(root, toggle, "the terminal session");
+  const finishedTranscript = screen.innerHTML;
+  const { tween, ready } = createPlayback(root, toggle, "the terminal session", () => {
+    screen.innerHTML = finishedTranscript;
+    root.classList.remove("is-fading");
+  });
   const caret = document.createElement("span");
   caret.className = "terminal-caret";
 
@@ -344,6 +373,7 @@ function runTerminal(root, session) {
   }
 
   async function play() {
+    await ready();
     screen.textContent = "";
     root.classList.remove("is-fading");
     await tween(300);
@@ -355,7 +385,13 @@ function runTerminal(root, session) {
   }
 
   (async () => {
-    for (;;) await play();
+    for (;;) {
+      try {
+        await play();
+      } catch (error) {
+        if (error !== RESTART) throw error;
+      }
+    }
   })();
 }
 
@@ -461,6 +497,7 @@ function runFilm(root, episodes) {
   }
 
   async function play(episode) {
+    await ready();
     const rows = reset(episode);
     stage.classList.remove("is-fading");
     await tween(400);
@@ -486,8 +523,9 @@ function runFilm(root, episodes) {
     await tween(600);
   }
 
-  // Reduced motion: show one finished frame and no controls.
-  if (reduceMotion) {
+  // One finished frame: what visitors see before the film starts, while it is
+  // off screen, and for good when motion is reduced.
+  function showFinished() {
     const episode = episodes[0];
     const rows = reset(episode);
     question.textContent = episode.question;
@@ -496,15 +534,30 @@ function runFilm(root, episodes) {
     answer.textContent = episode.answer;
     setStep(nodes.length);
     setProgress(1);
+  }
+
+  showFinished();
+
+  // Reduced motion: keep the finished frame and show no controls.
+  if (reduceMotion) {
     toggle.hidden = true;
     return;
   }
 
-  const { tween } = createPlayback(root, toggle, "the example animation");
+  const { tween, ready } = createPlayback(root, toggle, "the example animation", () => {
+    showFinished();
+    stage.classList.remove("is-fading");
+  });
 
   (async () => {
-    for (let i = 0; ; i = (i + 1) % episodes.length) {
-      await play(episodes[i]);
+    for (let i = 0; ; ) {
+      try {
+        await play(episodes[i]);
+        i = (i + 1) % episodes.length;
+      } catch (error) {
+        // Pause snapped to the finished frame; Play replays this episode.
+        if (error !== RESTART) throw error;
+      }
     }
   })();
 }

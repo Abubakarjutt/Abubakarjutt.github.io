@@ -64,6 +64,10 @@
   --shadow-hard: 3px 3px 0 var(--ink);
   --shadow-hard-lg: 5px 5px 0 var(--ink);
 
+  /* Title bars: a solid plate that names the panel under it. */
+  --bar-bg: var(--ink);
+  --bar-ink: var(--bg);
+
   /* Demo panels sit on the code surface in light mode. */
   --stage: var(--code-bg);
   --stage-ink: var(--ink);
@@ -76,7 +80,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* Type ramp: every literal size resolves to one of these steps. */
-  --text-2xs: 0.72rem;
+  --text-2xs: 0.75rem;
   --text-xs: 0.78rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
@@ -94,6 +98,8 @@
   --rail: 200px;
   --fig-h: 28px;
   --col-gap: clamp(1.5rem, 4vw, 3rem);
+  /* One reading measure for About and Experience, so their right edges agree. */
+  --measure: 46rem;
 
   --motion-press: 160ms;
   --motion-feedback: 180ms;
@@ -124,6 +130,10 @@
     --signal-tint: rgba(224, 138, 92, 0.12);
     --signal-tint-strong: rgba(224, 138, 92, 0.26);
     --on-signal: #10130f;
+
+    /* A cream plate would glare on the dark page, so bars lift one step instead. */
+    --bar-bg: var(--surface-hover);
+    --bar-ink: var(--ink);
   }
 }
 
@@ -162,6 +172,13 @@ button {
 ::selection {
   background: var(--accent);
   color: var(--on-accent);
+}
+
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
 }
 
 img {
@@ -327,9 +344,9 @@ a:hover {
   color: var(--accent);
 }
 
-.nav a[aria-current="location"]::before {
-  content: "▸";
-  margin-right: 6px;
+.nav a[aria-current="location"] {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--signal);
 }
 
 .nav-toggle {
@@ -386,7 +403,7 @@ a:hover {
 }
 
 .button:active {
-  transform: scale(0.97);
+  transform: translate(1px, 1px);
 }
 
 .button--primary {
@@ -401,26 +418,21 @@ a:hover {
     background: var(--signal-hover);
     border-color: var(--signal-hover);
     color: var(--on-signal);
+    box-shadow: var(--shadow-hard-lg);
+    transform: translate(-2px, -2px);
   }
 }
 
-.button--quiet {
-  border-color: var(--rule-soft);
-  color: var(--ink-soft);
-}
-
-@media (hover: hover) {
-  .button--quiet:hover {
-    background: transparent;
-    border-color: var(--accent);
-    color: var(--accent);
-  }
+.button--primary:active,
+.button--primary:hover:active {
+  box-shadow: 0 0 0 var(--ink);
+  transform: translate(3px, 3px);
 }
 
 /* ── Command block: a mono strip with a copy chip ────────── */
 
 .cmd-block {
-  border: 1px solid var(--rule-soft);
+  border: 1px solid var(--ink);
   background: var(--surface);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -432,8 +444,8 @@ a:hover {
   align-items: center;
   min-height: 40px;
   padding: 4px 6px 4px 12px;
-  border-bottom: 1px solid var(--rule-soft);
-  color: var(--ink-mute);
+  background: var(--bar-bg);
+  color: var(--bar-ink);
   font-size: var(--text-2xs);
   letter-spacing: 0.14em;
 }
@@ -534,7 +546,7 @@ a:hover {
   line-height: 0.86;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--ink);
   max-width: 14ch;
   text-wrap: balance;
 }
@@ -603,7 +615,7 @@ a:hover {
   margin-top: 28px;
 }
 
-/* The index card and the email strip share the right column, top-aligned with the headline. */
+/* The index card sits in the right column, top-aligned with the headline. */
 .masthead-side {
   grid-area: start;
   display: grid;
@@ -620,8 +632,8 @@ a:hover {
 
 .start-title {
   padding: 12px 16px;
-  border-bottom: 1px solid var(--rule-soft);
-  color: var(--accent);
+  background: var(--bar-bg);
+  color: var(--bar-ink);
 }
 
 /* The card's rows print in after the headline, in list order. */
@@ -715,13 +727,15 @@ a:hover {
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1px solid var(--rule-soft);
+  border: 1px solid var(--ink);
   background: var(--bg);
 }
 
 .stat {
   display: flex;
   flex-direction: column-reverse;
+  /* Reversed column: flex-end is the top, so numbers line up when a label wraps. */
+  justify-content: flex-end;
   gap: 6px;
   padding: 18px 20px 20px;
   border-left: 1px solid var(--rule-soft);
@@ -733,7 +747,7 @@ a:hover {
 
 .stat dd {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 1.8rem + 2.4vw, 3.6rem);
+  font-size: clamp(2.8rem, 1.8rem + 3vw, 4.2rem);
   line-height: 0.9;
   color: var(--signal);
   font-variant-numeric: tabular-nums;
@@ -788,6 +802,11 @@ a:hover {
 }
 
 .section-num {
+  font-family: var(--font-display);
+  font-size: var(--text-name);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.04em;
   color: var(--accent);
 }
 
@@ -822,7 +841,7 @@ a:hover {
 /* ── About: a two-column preface with a drop cap ─────────── */
 
 .prose {
-  max-width: 46rem;
+  max-width: var(--measure);
 }
 
 .prose p + p {
@@ -849,6 +868,7 @@ a:hover {
 }
 
 .facts {
+  max-width: var(--measure);
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
   border: 1px solid var(--rule-soft);
   background: var(--bg);
@@ -902,17 +922,18 @@ a:hover {
 
 .timeline-date {
   justify-self: start;
-  padding-top: 6px;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
+  padding-top: 1px;
+  font-family: var(--font-display);
+  font-size: var(--text-brand);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
   color: var(--accent);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
 .timeline-body {
-  max-width: 42rem;
+  max-width: var(--measure);
 }
 
 .timeline-role {
@@ -1042,8 +1063,11 @@ html:not(.js) .timeline-entry::before,
   }
 }
 
-.project:active {
+.project:active,
+.project:hover:active {
   border-color: var(--ink);
+  box-shadow: 1px 1px 0 var(--ink);
+  transform: translate(2px, 2px);
 }
 
 .project-visual {
@@ -1133,15 +1157,16 @@ html:not(.js) .timeline-entry::before,
 .stack {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 1px;
+  padding: 1px;
+  background: var(--rule-soft);
 }
 
 .stack-group {
   display: grid;
   align-content: start;
   gap: 10px;
-  padding: 18px;
-  border: 1px solid var(--rule-soft);
+  padding: 20px;
   background: var(--bg);
 }
 
@@ -1206,7 +1231,7 @@ html:not(.js) .timeline-entry::before,
   line-height: 0.9;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--ink);
   text-wrap: balance;
 }
 
@@ -1562,12 +1587,12 @@ html:not(.js) .film-caret {
   gap: 10px;
   min-height: 44px;
   padding: 0 clamp(16px, 3vw, 24px);
-  border-bottom: 1px solid var(--stage-rule);
+  background: var(--bar-bg);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--stage-soft);
+  color: var(--bar-ink);
 }
 
 .terminal-bar::before {
@@ -1578,10 +1603,15 @@ html:not(.js) .film-caret {
 }
 
 .terminal-screen {
-  /* Room for 12 transcript lines plus the idle prompt, so nothing jumps. */
+  /* A compact strip: seven lines, bottom-anchored like a real terminal, so new
+     output pushes the older lines off the top. The finished transcript that
+     ships in the HTML shows its last seven lines the same way. */
   --term-line: 1.65;
-  height: calc(13 * var(--term-line) * 1em + 2 * clamp(16px, 3vw, 28px));
-  padding: clamp(16px, 3vw, 28px) clamp(16px, 3vw, 24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: calc(7 * var(--term-line) * 1em + 2 * clamp(14px, 2.4vw, 20px));
+  padding: clamp(14px, 2.4vw, 20px) clamp(16px, 3vw, 24px);
   overflow-x: auto;
   overflow-y: hidden;
   /* Long unbreakable lines must not widen the page grid. */
@@ -1591,6 +1621,9 @@ html:not(.js) .film-caret {
   line-height: var(--term-line);
   font-variant-numeric: tabular-nums;
   transition: opacity 0.5s ease;
+  /* The top line fades out as older output scrolls away. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 1.8em);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 1.8em);
 }
 
 .terminal.is-fading .terminal-screen {
@@ -1603,6 +1636,7 @@ html:not(.js) .film-caret {
 }
 
 .terminal-line {
+  flex: none;
   margin: 0;
   white-space: pre;
 }
@@ -2053,7 +2087,10 @@ html:not(.js) .film-caret {
   }
 
   .project:hover,
-  .project:focus-within {
+  .project:focus-within,
+  .project:active,
+  .button--primary:hover,
+  .button:active {
     transform: none;
   }
 }
