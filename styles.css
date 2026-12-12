@@ -1,6 +1,39 @@
 /* Engineering manual: cream paper with a dot grid, near-black ink, sage for
    structure and rust for signal. Pixel display type for headings, a serif for reading,
    mono for labels. Square corners, 1px rules, hard offset shadows. */
+/* Self-hosted Latin subsets (no third-party request, no render-blocking stylesheet). */
+@font-face {
+  font-family: "VT323";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/vt323.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/source-serif-4.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/source-serif-4-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+}
+
 :root {
   --bg: #fafaf5;
   --surface: #f3f1e8;
@@ -8,7 +41,7 @@
   --code-bg: #efece0;
   --ink: #1a1a1a;
   --ink-soft: #4a4a4a;
-  --ink-mute: #6b6b68;
+  --ink-mute: #636360;
   --rule: var(--ink);
   --rule-soft: rgba(26, 26, 26, 0.16);
   --paper-rule: rgba(26, 26, 26, 0.08);
@@ -22,10 +55,10 @@
   --on-accent: #fafaf5;
 
   /* Rust is the signal: actions, results and live highlights. */
-  --signal: #b4532a;
-  --signal-hover: #97431f;
-  --signal-tint: rgba(180, 83, 42, 0.08);
-  --signal-tint-strong: rgba(180, 83, 42, 0.22);
+  --signal: #a84c25;
+  --signal-hover: #8c3f1d;
+  --signal-tint: rgba(168, 76, 37, 0.08);
+  --signal-tint-strong: rgba(168, 76, 37, 0.22);
   --on-signal: #fafaf5;
 
   --shadow-hard: 3px 3px 0 var(--ink);
@@ -378,11 +411,12 @@ a:hover {
   padding: 4px 6px 4px 12px;
   border-bottom: 1px solid var(--rule-soft);
   color: var(--ink-mute);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.14em;
 }
 
 .copy-chip {
+  position: relative;
   min-height: 26px;
   padding: 0 10px;
   border: 1px solid var(--signal);
@@ -393,6 +427,14 @@ a:hover {
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color var(--motion-feedback) ease, color var(--motion-feedback) ease, transform var(--motion-press) var(--ease-out);
+}
+
+/* Invisible extension so the chip meets a 44px touch target. */
+.copy-chip::after,
+.film-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -9px -6px;
 }
 
 .copy-chip:hover {
@@ -557,7 +599,7 @@ a:hover {
 
 .start-who {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -637,7 +679,7 @@ a:hover {
 
 .stat dt {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -952,7 +994,7 @@ html:not(.js) .timeline-entry::before,
 
 .project-kind {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -1172,7 +1214,7 @@ html:not(.js) .timeline-entry::before,
 .film-label {
   margin-bottom: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--stage-soft);
@@ -1228,7 +1270,7 @@ html:not(.js) .timeline-entry::before,
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--stage-soft);
@@ -1354,7 +1396,7 @@ html:not(.js) .timeline-entry::before,
   background: var(--bg);
   color: var(--signal);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
@@ -1429,7 +1471,7 @@ html:not(.js) .film-caret {
   padding: 0 clamp(16px, 3vw, 24px);
   border-bottom: 1px solid var(--stage-rule);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--stage-soft);
@@ -1808,7 +1850,7 @@ html:not(.js) .film-caret {
   }
 
   .film-node {
-    font-size: 0.62rem;
+    font-size: 0.72rem;
     letter-spacing: 0.04em;
   }
 
