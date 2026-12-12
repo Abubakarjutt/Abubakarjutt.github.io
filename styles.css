@@ -75,6 +75,18 @@
   --font-body: "Source Serif 4", "Source Serif Pro", "Iowan Old Style", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
+  /* Type ramp: every literal size resolves to one of these steps. */
+  --text-2xs: 0.72rem;
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.15rem;
+  --text-brand-sm: 1.35rem;
+  --text-brand: 1.6rem;
+  --text-name: 2rem;
+  --text-num: 2.2rem;
+  --text-drop: 4.6rem;
+
   --container: 1200px;
   --gutter: clamp(16px, 4vw, 32px);
   --header-h: 64px;
@@ -182,7 +194,7 @@ a:hover {
   background: var(--signal);
   color: var(--on-signal);
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 .skip-link:focus {
@@ -212,7 +224,7 @@ a:hover {
 .cmd-bar,
 .colophon-title {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -266,7 +278,7 @@ a:hover {
   align-items: center;
   gap: 10px;
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: var(--text-brand);
   line-height: 1;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -297,7 +309,7 @@ a:hover {
   align-items: center;
   min-height: 36px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -323,7 +335,7 @@ a:hover {
   background: transparent;
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -352,7 +364,7 @@ a:hover {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -400,7 +412,7 @@ a:hover {
   border: 1px solid var(--rule-soft);
   background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 .cmd-bar {
@@ -411,7 +423,7 @@ a:hover {
   padding: 4px 6px 4px 12px;
   border-bottom: 1px solid var(--rule-soft);
   color: var(--ink-mute);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.14em;
 }
 
@@ -544,7 +556,7 @@ a:hover {
 
 .masthead-role {
   font-style: italic;
-  font-size: 0.98rem;
+  font-size: var(--text-md);
   color: var(--ink-soft);
 }
 
@@ -599,7 +611,7 @@ a:hover {
 
 .start-who {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -607,7 +619,7 @@ a:hover {
 
 .start-what {
   grid-column: 1;
-  font-size: 1.05rem;
+  font-size: var(--text-md);
   line-height: 1.3;
   transition: color var(--motion-feedback) ease;
 }
@@ -615,7 +627,7 @@ a:hover {
 .start-num {
   margin-right: 8px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   color: var(--signal);
 }
 
@@ -679,7 +691,7 @@ a:hover {
 
 .stat dt {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -747,7 +759,7 @@ a:hover {
 
 .film-intro {
   max-width: 40rem;
-  font-size: 1.15rem;
+  font-size: var(--text-lg);
   line-height: 1.55;
   margin-bottom: 1.75rem;
   text-wrap: pretty;
@@ -781,7 +793,7 @@ a:hover {
   float: left;
   padding: 0.04em 0.12em 0 0;
   font-family: var(--font-display);
-  font-size: 4.6rem;
+  font-size: var(--text-drop);
   line-height: 0.8;
   color: var(--signal);
 }
@@ -807,7 +819,7 @@ a:hover {
 .facts dt {
   padding-top: 4px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -815,7 +827,7 @@ a:hover {
 }
 
 .facts dd {
-  font-size: 1rem;
+  font-size: var(--text-md);
 }
 
 /* ── Experience: a route with a square stop for every role ── */
@@ -842,7 +854,7 @@ a:hover {
   justify-self: start;
   padding-top: 6px;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.06em;
   color: var(--accent);
   white-space: nowrap;
@@ -866,7 +878,7 @@ a:hover {
 .timeline-org {
   margin-top: 6px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -874,7 +886,7 @@ a:hover {
 
 .timeline-body > p:not(.timeline-org):not(.timeline-outcome) {
   margin-top: 0.9rem;
-  font-size: 1rem;
+  font-size: var(--text-md);
 }
 
 /* Results sit in a rust-tinted strip. */
@@ -883,7 +895,7 @@ a:hover {
   padding: 8px 12px;
   border-left: 2px solid var(--signal);
   background: var(--signal-tint);
-  font-size: 1.02rem;
+  font-size: var(--text-md);
   font-weight: 600;
   line-height: 1.4;
 }
@@ -905,7 +917,7 @@ a:hover {
   border: 1px solid var(--rule-soft);
   background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: var(--text-2xs);
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -994,7 +1006,7 @@ html:not(.js) .timeline-entry::before,
 
 .project-kind {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -1004,7 +1016,7 @@ html:not(.js) .timeline-entry::before,
   margin-top: 6px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 2rem;
+  font-size: var(--text-name);
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -1037,7 +1049,7 @@ html:not(.js) .timeline-entry::before,
 
 .project-desc {
   margin-top: 10px;
-  font-size: 1rem;
+  font-size: var(--text-md);
   color: var(--ink-soft);
 }
 
@@ -1049,7 +1061,7 @@ html:not(.js) .timeline-entry::before,
   margin-top: auto;
   padding-top: 18px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--signal);
@@ -1074,14 +1086,14 @@ html:not(.js) .timeline-entry::before,
 
 .stack-num {
   font-family: var(--font-display);
-  font-size: 2.2rem;
+  font-size: var(--text-num);
   line-height: 1;
   color: var(--accent);
 }
 
 .stack-label {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1149,7 +1161,7 @@ html:not(.js) .timeline-entry::before,
 .colophon {
   max-width: 40rem;
   margin-top: 8px;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   font-style: italic;
   color: var(--ink-soft);
 }
@@ -1163,7 +1175,7 @@ html:not(.js) .timeline-entry::before,
   padding-top: 16px;
   border-top: 1px solid var(--rule-soft);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-mute);
@@ -1214,7 +1226,7 @@ html:not(.js) .timeline-entry::before,
 .film-label {
   margin-bottom: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--stage-soft);
@@ -1270,7 +1282,7 @@ html:not(.js) .timeline-entry::before,
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--stage-soft);
@@ -1318,7 +1330,7 @@ html:not(.js) .timeline-entry::before,
 
 .film-sql {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   line-height: 1.75;
   white-space: pre;
   overflow: hidden;
@@ -1345,7 +1357,7 @@ html:not(.js) .timeline-entry::before,
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: var(--text-2xs);
 }
 
 .film-bar-track {
@@ -1381,7 +1393,7 @@ html:not(.js) .timeline-entry::before,
 .film-answer {
   min-height: 2.9em;
   margin-top: 1rem;
-  font-size: 1rem;
+  font-size: var(--text-md);
   line-height: 1.45;
 }
 
@@ -1396,7 +1408,7 @@ html:not(.js) .timeline-entry::before,
   background: var(--bg);
   color: var(--signal);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
@@ -1438,7 +1450,7 @@ html:not(.js) .film-caret {
 
 .film-caption {
   margin-top: 14px;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-style: italic;
   color: var(--ink-mute);
 }
@@ -1471,7 +1483,7 @@ html:not(.js) .film-caret {
   padding: 0 clamp(16px, 3vw, 24px);
   border-bottom: 1px solid var(--stage-rule);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-2xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--stage-soft);
@@ -1494,7 +1506,7 @@ html:not(.js) .film-caret {
   /* Long unbreakable lines must not widen the page grid. */
   contain: inline-size;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: var(--text-xs);
   line-height: var(--term-line);
   font-variant-numeric: tabular-nums;
   transition: opacity 0.5s ease;
@@ -1779,7 +1791,7 @@ html:not(.js) .film-caret {
 
   .nav a {
     min-height: 48px;
-    font-size: 0.86rem;
+    font-size: var(--text-sm);
     border-bottom: 1px solid var(--rule-soft);
   }
 
@@ -1846,16 +1858,16 @@ html:not(.js) .film-caret {
   }
 
   .film-sql {
-    font-size: 0.75rem;
+    font-size: var(--text-2xs);
   }
 
   .film-node {
-    font-size: 0.72rem;
+    font-size: var(--text-2xs);
     letter-spacing: 0.04em;
   }
 
   .terminal-screen {
-    font-size: 0.72rem;
+    font-size: var(--text-2xs);
   }
 
   .stack {
@@ -1874,7 +1886,7 @@ html:not(.js) .film-caret {
   }
 
   .brand {
-    font-size: 1.35rem;
+    font-size: var(--text-brand-sm);
   }
 
   .masthead-actions .button {
