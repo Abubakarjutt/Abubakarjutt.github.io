@@ -971,6 +971,15 @@ a:hover {
   line-height: 1.4;
 }
 
+.timeline-outcome b {
+  font-family: var(--font-display);
+  font-size: var(--text-brand);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--signal);
+  white-space: nowrap;
+}
+
 .tags,
 .stack-chips {
   display: flex;
@@ -1029,6 +1038,13 @@ html:not(.js) .timeline-entry::before,
 .timeline-entry.is-reached::before {
   border-color: var(--accent);
   background: var(--accent);
+}
+
+/* The role still running is a live highlight, so it takes the signal colour. */
+html:not(.js) .timeline-entry:first-child::before,
+.timeline-entry:first-child.is-reached::before {
+  border-color: var(--signal);
+  background: var(--signal);
 }
 
 /* ── Work: figure cards in a two-column grid ─────────────── */
@@ -1291,6 +1307,60 @@ html:not(.js) .timeline-entry::before,
   display: flex;
   flex-wrap: wrap;
   gap: 8px 20px;
+}
+
+/* ── Closing plate ───────────────────────────────────────── */
+
+/* Contact and colophon are one solid plate, the title-bar motif at page scale.
+   Screen only: print keeps dark text on white. Tokens are redefined here so the
+   buttons, command block and links inside invert on their own. */
+@media screen and (prefers-color-scheme: light) {
+  .contact,
+  .site-footer {
+    --bg: #1a1a1a;
+    --surface: #242422;
+    --ink: #fafaf5;
+    --ink-soft: #c4c2ba;
+    --ink-mute: #a3a199;
+    --rule-soft: rgba(250, 250, 245, 0.2);
+    --accent: #9db89f;
+    --accent-tint-strong: rgba(157, 184, 159, 0.22);
+    --on-accent: #10130f;
+    --signal: #e08a5c;
+    --signal-hover: #eaa27b;
+    --on-signal: #10130f;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  .contact,
+  .site-footer {
+    --bg: #191e18;
+    --surface: #222a20;
+  }
+}
+
+@media screen {
+  .contact,
+  .site-footer {
+    --bar-bg: var(--surface);
+    --bar-ink: var(--ink);
+    --shadow-hard: 3px 3px 0 var(--ink);
+    --shadow-hard-lg: 5px 5px 0 var(--ink);
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  /* Full bleed without changing the container the content sits in. */
+  .contact {
+    margin-top: var(--section-space);
+    box-shadow: 0 0 0 100vmax var(--bg);
+    clip-path: inset(0 -100vmax);
+  }
+
+  .contact .section-head::before {
+    display: none;
+  }
 }
 
 /* ── Scroll-linked motion (script.js sets --p; fallbacks are finished) ── */
@@ -1864,6 +1934,42 @@ html:not(.js) .film-caret {
 
 /* ── Responsive ──────────────────────────────────────────── */
 
+/* Side by side, both hero columns start and end on the same lines. */
+@media (min-width: 961px) {
+  .masthead-side {
+    align-self: stretch;
+  }
+
+  .start,
+  .start-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .start-list {
+    flex: 1;
+  }
+
+  .start-list li {
+    display: grid;
+    flex: 1;
+  }
+
+  .start-row {
+    align-content: center;
+    row-gap: 8px;
+    padding: 14px 20px;
+  }
+
+  .start-what {
+    font-size: var(--text-lg);
+  }
+
+  .masthead-actions {
+    margin-bottom: 0;
+  }
+}
+
 @media (max-width: 960px) {
   /* The card sits below the fold when stacked, so its entrance would play unseen. */
   .start-list li {
@@ -2039,6 +2145,14 @@ html:not(.js) .film-caret {
 
   .masthead-actions .button {
     flex: 1 1 calc(50% - 6px);
+  }
+
+  .contact-links .button {
+    flex: 1 1 calc(50% - 6px);
+  }
+
+  .contact-links .button--primary {
+    flex-basis: 100%;
   }
 
   .stat {
