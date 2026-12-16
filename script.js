@@ -1,4 +1,4 @@
-// ── Station clock: Islamabad time, so visitors can see his working hours ──
+// ── Local clock: Islamabad time, so visitors can see working hours ──
 // Runs first so nothing later in this file can stop it. Without the script
 // the cell keeps its static "UTC+5", which is still true.
 const clock = document.querySelector("[data-clock]");
@@ -19,7 +19,6 @@ if (clock) {
   setInterval(tick, 15000);
 }
 
-const header = document.querySelector(".site-header");
 const nav = document.getElementById("primary-nav");
 const navToggle = document.getElementById("primary-nav-toggle");
 const year = document.getElementById("year");
@@ -46,15 +45,6 @@ if (nav && navToggle) {
       navToggle.focus();
     }
   });
-}
-
-// Show a hairline under the header once the page has scrolled.
-if (header) {
-  const updateHeader = () => {
-    header.classList.toggle("is-scrolled", window.scrollY > 8);
-  };
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
 }
 
 if (year) {
@@ -90,60 +80,6 @@ if (sectionLinks.length && trackedSections.length) {
   );
   for (const section of trackedSections) sectionObserver.observe(section);
 }
-
-// ── Scroll-linked motion ───────────────────────────────────
-// Each [data-scroll] element gets --p (0 to 1): how far it has travelled
-// through its scroll range. CSS turns --p into motion, so scrolling back up
-// plays everything in reverse. Ranges, measured against the viewport:
-//   enter   – 0 as the element's top enters at the bottom, 1 at 45% from the top
-//   through – follows a reading line 60% down the screen, top to bottom
-//   exit    – 0 at rest, 1 once the element has scrolled fully away
-const scrollTargets = Array.from(document.querySelectorAll("[data-scroll]"));
-const motionOK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const READING_LINE = 0.6;
-
-const scrollRanges = {
-  enter: (rect, vh) => (vh - rect.top) / (vh * 0.55),
-  through: (rect, vh) => (vh * READING_LINE - rect.top) / rect.height,
-  exit: (rect) => -rect.top / rect.height,
-};
-
-const timelineEntries = document.querySelectorAll(".timeline-entry");
-if (!motionOK) {
-  // Reduced motion: show the career rail complete rather than tracking scroll.
-  for (const entry of timelineEntries) entry.classList.add("is-reached");
-}
-let scrollFrame = 0;
-
-function updateScrollMotion() {
-  scrollFrame = 0;
-  const vh = window.innerHeight;
-  const root = document.documentElement;
-  const maxScroll = root.scrollHeight - vh;
-  root.style.setProperty("--page-p", maxScroll > 0 ? (window.scrollY / maxScroll).toFixed(4) : "0");
-
-  if (!motionOK) return;
-
-  for (const el of scrollTargets) {
-    const rect = el.getBoundingClientRect();
-    // Skip work for elements well outside the viewport.
-    if (rect.bottom < -vh || rect.top > vh * 2) continue;
-    const p = Math.min(Math.max(scrollRanges[el.dataset.scroll](rect, vh), 0), 1);
-    el.style.setProperty("--p", p.toFixed(4));
-  }
-
-  for (const entry of timelineEntries) {
-    entry.classList.toggle("is-reached", entry.getBoundingClientRect().top < vh * READING_LINE);
-  }
-}
-
-const requestScrollUpdate = () => {
-  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollMotion);
-};
-
-window.addEventListener("scroll", requestScrollUpdate, { passive: true });
-window.addEventListener("resize", requestScrollUpdate);
-updateScrollMotion();
 
 // ── Project drawings: run their CSS loops only while on screen ──
 const projectVisuals = document.querySelectorAll(".project-visual");
